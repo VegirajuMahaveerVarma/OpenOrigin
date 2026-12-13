@@ -108,3 +108,23 @@ def test_evidence_redacts_absolute_link_targets(origin, model_dir, tmp_path, sym
     symlink(tmp_path / "private.txt", model_dir / "link")
     artifact = origin.scan(model_dir, allow_partial=True)
     assert "private.txt" not in str(origin.export_evidence(artifact.id))
+
+
+def test_mermaid_graph_export(tmp_path):
+    base = run("register", "base-model", "--type", "model", "--json")
+    base_id = json.loads(base.stdout)["id"]
+    data_id = json.loads(run("register", "training-data", "--type", "dataset", "--json").stdout)["id"]
+    output_id = json.loads(run("register", "tuned-model", "--type", "model", "--json").stdout)["id"]
+    run("record", "fine_tuning", "-i", base_id, "-i", data_id, "-o", output_id)
+
+    diagram = run("graph", output_id).stdout
+    assert diagram.startswith("flowchart LR")
+    assert "fine_tuning" in diagram
+    assert f"a_{base_id} --> e_" in diagram
+    assert f"a_{data_id} --> e_" in diagram
+    assert f"--> a_{output_id}" in diagram
+
+    destination = tmp_path / "lineage.mmd"
+    run("graph", output_id, "--output", destination)
+    assert destination.read_text(encoding="utf-8") == diagram
+    run("graph", output_id, "--output", destination, code=2)
