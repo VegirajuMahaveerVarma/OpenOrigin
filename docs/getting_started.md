@@ -1,0 +1,48 @@
+# Getting started
+
+Install as described in the [README](../README.md), then work from your project folder.
+
+## 1. Register what you have
+
+```bash
+openorigin scan ./base-model --name base --type model
+openorigin scan ./train.jsonl --type dataset
+openorigin scan ./tuned-model --name tuned --version 1 --type model
+```
+
+For something you cannot fingerprint, such as a hosted model, use `register`. These
+`ref_` records have no integrity guarantee.
+
+## 2. Record how it was built
+
+```bash
+openorigin record fine_tuning \
+  -i <base-id> -i <dataset-id> -o <tuned-id> \
+  --meta framework=pytorch --meta epochs=3 --config training.json
+```
+
+`--meta` values are parsed as JSON when possible, otherwise kept as text. Metadata is
+stored verbatim and included in exports, so **never put credentials in it**.
+
+Types: `training`, `fine_tuning`, `preprocessing`, `quantization`, `conversion`,
+`evaluation`, `derivation`, `other`. An evaluation needs an input; the rest need an output.
+
+## 3. Ask questions
+
+```bash
+openorigin provenance <tuned-id>   # where did it come from?
+openorigin impact <dataset-id>     # what was built from this?
+openorigin verify <tuned-id>       # do the files still match?
+openorigin export <tuned-id> -o evidence.json
+```
+
+`verify` exits `0` when verified, `1` when it is not, and `2` on errors, so it can gate a
+script. `--path` checks a copy somewhere else.
+
+## Things that surprise people
+
+- **Identity is content.** Two identical folders are one artifact. A changed folder,
+  scanned again, is a new artifact; link them with `record` if one came from the other.
+- **Metadata is not overwritten.** Re-scanning can fill blank fields but not replace values.
+- **Events cannot yet be edited or deleted.** Check IDs before recording.
+- **The database is per folder** by default. Use `OPENORIGIN_DB` to share one.

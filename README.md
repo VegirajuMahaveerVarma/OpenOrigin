@@ -1,0 +1,151 @@
+# ◎ OpenOrigin
+
+**Know where your AI came from. Verify how it was built.**
+
+OpenOrigin is a local-first Python library and CLI that records where AI models and
+datasets came from, how they were transformed, and whether their files have changed.
+
+> **Status: v0.1.0, early alpha.** Records are unsigned and stored in a local SQLite file.
+> See [What it does not do](#what-it-does-not-do) before relying on it.
+
+## The problem
+
+A model file rarely says which base model or data produced it, whether it was quantized
+or converted on the way, or whether it is still byte-for-byte what you evaluated. That
+knowledge tends to live in notebooks, chat threads, and people's memory.
+
+## Vision and mission
+
+**Vision:** the history of any AI artifact can be traced, inspected, and checked.
+**Mission:** build open, interoperable infrastructure for that, starting small and verifiable.
+
+## Features
+
+- **Scan** files and directories into content-addressed artifacts (SHA-256, streamed).
+- **Verify** them later: modified, missing, added, unchanged, or could-not-check.
+- **Record** training, fine-tuning, preprocessing, quantization, conversion and evaluation
+  events with structured metadata.
+- **Trace** ancestry, and list recorded downstream artifacts (`impact`).
+- **Export** a deterministic, unsigned JSON evidence record.
+- Works offline. Nothing is uploaded.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    U[CLI] --> C[Python SDK]
+    C --> S[Scanner + fingerprints]
+    C --> M[Metadata + provenance]
+    C --> V[Verification]
+    M --> G[NetworkX graph]
+    S --> D[(SQLite)]
+    M --> D
+    V --> S
+    V --> D
+    C --> E[Evidence export]
+    E --> D
+```
+
+## Installation
+
+Requires Python 3.11+. OpenOrigin is not published on PyPI; install from source:
+
+```bash
+git clone https://github.com/OWNER/openorigin.git   # replace OWNER
+cd openorigin
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install .
+```
+
+## Quick start
+
+```bash
+openorigin scan ./my-model --name my-model --type model
+openorigin list
+openorigin verify art_1234abcd      # use the ID (or 8+ character prefix) shown by list
+```
+
+## CLI
+
+| Command | Purpose |
+| --- | --- |
+| `scan PATH` | Fingerprint and register a file or directory |
+| `register NAME` | Declare an artifact with no local files |
+| `list`, `inspect ID` | Browse artifacts and file fingerprints |
+| `record TYPE -i ID -o ID` | Record a transformation |
+| `provenance ID` | Show the ancestry tree |
+| `verify ID [--path DIR]` | Check files; exit code 1 unless verified |
+| `impact ID` | List recorded downstream artifacts |
+| `export ID [-o FILE]` | Write the evidence JSON |
+
+```bash
+openorigin register some-base-model --version 1.0 --type model     # prints ref_...
+openorigin record fine_tuning -i ref_1234abcd -o art_5678ef90 --meta epochs=3
+openorigin provenance art_5678ef90
+```
+
+Run `openorigin COMMAND --help` for options. The database is `./.openorigin/openorigin.db`
+unless you pass `--db` (before the command) or set `OPENORIGIN_DB`.
+
+## Python SDK
+
+```python
+from openorigin import OpenOrigin
+
+origin = OpenOrigin()
+artifact = origin.scan("./my-model")
+print(artifact.id)
+
+origin.record_transformation(
+    output_artifact=artifact.id,
+    transformation="fine_tuning",
+    metadata={"framework": "pytorch"},
+)
+print(origin.verify(artifact.id).status)
+```
+
+Runnable versions are in [`examples/`](examples/).
+
+## What it does not do
+
+- **It does not prove claims are true.** A hash shows files match a recorded value. It says
+  nothing about whether the recorded history is honest or complete.
+- **It does not sign anything.** Anyone who can edit the database can rewrite history.
+- **It does not discover lineage.** It knows only what you record.
+- **It does not check safety.** A verified file can still be malicious.
+- **It skips `.git` and `.openorigin` directories**, so changes there are not detected.
+- **No standards compatibility yet** (SPDX, CycloneDX, SLSA, in-toto).
+- **Hugging Face cache folders** use symlinks pointing outside the snapshot. `scan` refuses
+  them by default; copy with `cp -rL` first, or use `--allow-partial` (never "verified").
+
+## Project structure
+
+```text
+src/openorigin/   library and CLI
+tests/            pytest suite
+examples/         runnable scripts
+docs/             architecture, guide, principles, contributor issues
+```
+
+## Implementation status
+
+| Capability | Status |
+| --- | --- |
+| Scanning, fingerprints, metadata, verification | Implemented |
+| Transformation events, ancestry, basic impact | Implemented |
+| Unsigned evidence export | Implemented |
+| Signatures, standard formats, integrations | Not implemented |
+
+See [ROADMAP.md](ROADMAP.md).
+
+## Contributing
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[suggested issues](docs/contributor_issues.md). Participation is governed by the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities as described in
+[SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

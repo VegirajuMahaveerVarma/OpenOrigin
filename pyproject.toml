@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openorigin"
+dynamic = ["version"]
+description = "Local-first provenance and integrity records for AI models and datasets."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "OpenOrigin contributors" }]
+keywords = ["ai", "provenance", "supply-chain", "lineage", "integrity", "mlops"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = [
+    "networkx>=3.3",
+    "pydantic>=2.7",
+    "typer>=0.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.17,<0.18"]
+
+[project.scripts]
+openorigin = "openorigin.cli:app"
+
+[tool.hatch.version]
+path = "src/openorigin/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openorigin"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "docs", "*.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
