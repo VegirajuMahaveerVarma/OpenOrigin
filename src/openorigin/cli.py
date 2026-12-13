@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
-from html import escape
 from contextlib import contextmanager
+from html import escape
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -332,7 +332,9 @@ def _mermaid(history: History) -> str:
 def graph(
     context: typer.Context,
     artifact_id: ArtifactId,
-    output: Annotated[Path | None, typer.Option("--output", "-o", help="Write to a new file.")] = None,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Write to a new file.")
+    ] = None,
 ) -> None:
     """Export the recorded ancestry graph as Mermaid flowchart syntax."""
     with _errors():
