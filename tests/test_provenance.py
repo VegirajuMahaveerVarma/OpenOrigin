@@ -109,3 +109,17 @@ def test_evidence_redacts_absolute_link_targets(origin, model_dir, tmp_path, sym
     artifact = origin.scan(model_dir, allow_partial=True)
     assert "private.txt" not in str(origin.export_evidence(artifact.id))
 
+
+
+def test_evidence_verification_detects_manifest_tampering(origin, model_dir):
+    from openorigin.evidence import verify_evidence_document
+    from openorigin.fingerprint import canonical_json, sha256_bytes
+
+    artifact = origin.scan(model_dir)
+    document = origin.export_evidence(artifact.id)
+    assert verify_evidence_document(document)
+
+    document["artifacts"][0]["files"][0]["sha256"] = "0" * 64
+    content = {key: document[key] for key in ("subject", "artifacts", "events")}
+    document["content_sha256"] = sha256_bytes(canonical_json(content))
+    assert not verify_evidence_document(document)
