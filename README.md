@@ -94,7 +94,7 @@ openorigin verify-evidence evidence.json
 | `provenance ID` | Show the ancestry tree |
 | `graph ID` | Export the ancestry as Mermaid flowchart syntax |
 | `verify ID [--path DIR]` | Check files; exit code 1 unless verified |
-| `verify-evidence FILE` | Check an exported evidence document's content digest |
+| `verify-evidence FILE` | Check evidence digest, artifact manifests, and graph references |
 | `impact ID` | List recorded downstream artifacts |
 | `export ID [-o FILE]` | Write the evidence JSON |
 
