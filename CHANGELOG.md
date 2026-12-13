@@ -12,3 +12,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 - Artifact metadata, reference artifacts and transformation events.
 - Ancestry, impact queries, integrity verification and unsigned evidence export.
 - Python SDK and `openorigin` CLI.
+- Artifact-type filtering with `openorigin list --type`.
+- Mermaid provenance graph export with `openorigin graph`.
+- Versioned evidence JSON Schema bundled in the package.
+- `openorigin verify-evidence` to check an export's canonical content digest.
+- Contributor onboarding guide, project roadmap, pull request template and issue templates.
+
+### Changed
+
+- Improved contributor documentation and beginner issue descriptions.
+- Hardened graph labels for Mermaid output and included evaluation-only inputs.
