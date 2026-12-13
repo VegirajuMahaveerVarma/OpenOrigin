@@ -19,7 +19,7 @@ Status: ✅ implemented · 🟡 partial · ⬜ planned. Planned items have no co
 - ✅ File verification against recorded fingerprints
 - ✅ Unsigned JSON evidence export
 - ✅ Versioned v0.1 evidence JSON Schema with structural validation tests
-- 🟡 Improve filesystem edge-case coverage and developer documentation
+- 🟡 Continue filesystem edge-case coverage and review documentation
 - ⬜ Add independent canonical-digest verification for imported evidence files
 
 ## Phase 2 — Contributor-ready core
@@ -27,7 +27,7 @@ Status: ✅ implemented · 🟡 partial · ⬜ planned. Planned items have no co
 - ✅ Mermaid provenance graph export
 - ⬜ Better filtering and query performance for growing histories
 - ⬜ Reproducible scan exclusions and filesystem behavior across platforms
-- ⬜ Release checklist, changelog discipline, and compatibility policy
+- 🟡 Release checklist and changelog discipline added; compatibility policy remains to be formalized
 - ⬜ More runnable examples and beginner-friendly tasks
 
 ## Phase 3 — Interoperability
