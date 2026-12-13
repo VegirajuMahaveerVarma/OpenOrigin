@@ -24,7 +24,7 @@ def scan(path, *args):
 
 def test_help_and_version():
     output = run("--help").output
-    for command in ("scan", "list", "inspect", "provenance", "verify", "record", "impact"):
+    for command in ("scan", "list", "inspect", "provenance", "graph", "verify", "record", "impact"):
         assert command in output
     assert __version__ in run("--version").output
 
