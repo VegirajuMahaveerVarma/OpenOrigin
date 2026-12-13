@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openorigin.dev/schemas/evidence-v0.1.schema.json",
+  "title": "OpenOrigin unsigned evidence export v0.1",
+  "description": "Validates the structure and self-consistency of an OpenOrigin unsigned evidence document. It cannot establish that provenance claims are truthful.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "authenticated",
+    "notice",
+    "content_sha256",
+    "subject",
+    "artifacts",
+    "events"
+  ],
+  "properties": {
+    "format": {
+      "const": "openorigin.evidence/v0.1"
+    },
+    "authenticated": {
+      "const": false
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "digest",
+        "kind",
+        "artifact_type",
+        "name",
+        "version",
+        "description",
+        "file_count",
+        "total_size",
+        "complete",
+        "created_at",
+        "files"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "directory",
+            "reference"
+          ]
+        },
+        "artifact_type": {
+          "enum": [
+            "model",
+            "dataset",
+            "dependency",
+            "evaluation",
+            "other"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "entry_type",
+        "size",
+        "sha256",
+        "link_target"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "entry_type": {
+          "enum": [
+            "file",
+            "symlink",
+            "external_symlink",
+            "special",
+            "unreadable"
+          ]
+        },
+        "size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "link_target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "event_type",
+        "inputs",
+        "outputs",
+        "metadata",
+        "occurred_at",
+        "recorded_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "enum": [
+            "training",
+            "fine_tuning",
+            "preprocessing",
+            "quantization",
+            "conversion",
+            "evaluation",
+            "derivation",
+            "other"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
