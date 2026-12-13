@@ -13,7 +13,19 @@ openorigin scan ./tuned-model --name tuned --version 1 --type model
 For something you cannot fingerprint, such as a hosted model, use `register`. These
 `ref_` records have no integrity guarantee.
 
-## 2. Record how it was built
+## 2. Filter the artifact list
+
+Supported artifact types are `model`, `dataset`, `dependency`, `evaluation`, and
+`other`.
+
+```bash
+openorigin list --type model
+openorigin list --type dataset
+```
+
+This only filters the displayed results; it does not modify stored artifacts.
+
+## 3. Record how it was built
 
 ```bash
 openorigin record fine_tuning \
@@ -27,7 +39,7 @@ stored verbatim and included in exports, so **never put credentials in it**.
 Types: `training`, `fine_tuning`, `preprocessing`, `quantization`, `conversion`,
 `evaluation`, `derivation`, `other`. An evaluation needs an input; the rest need an output.
 
-## 3. Ask questions
+## 4. Ask questions
 
 ```bash
 openorigin provenance <tuned-id>   # where did it come from?
