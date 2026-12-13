@@ -136,6 +136,7 @@ Runnable versions are in [`examples/`](examples/).
 - **It does not discover lineage.** It knows only what you record.
 - **It does not check safety.** A verified file can still be malicious.
 - **It skips `.git` and `.openorigin` directories**, so changes there are not detected.
+- **Windows concurrent reparse-point races are not yet hardened.** Do not scan attacker-controlled, concurrently modified Windows directories as a security boundary; see [issue #20](https://github.com/arcphantom-opensource/OpenOrigin/issues/20).
 - **No standards compatibility yet** (SPDX, CycloneDX, SLSA, in-toto).
 - **Hugging Face cache folders** use symlinks pointing outside the snapshot. `scan` refuses
   them by default; copy with `cp -rL` first, or use `--allow-partial` (never "verified").
