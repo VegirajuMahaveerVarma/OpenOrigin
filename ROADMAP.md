@@ -1,33 +1,53 @@
-# Roadmap
+# OpenOrigin roadmap
 
-Status: ✅ implemented, 🟡 partial, ⬜ planned. Planned items have no committed dates.
+Status: ✅ implemented · 🟡 partial · ⬜ planned. Planned items have no committed delivery dates. See [open issues](https://github.com/arcphantom-opensource/OpenOrigin/issues) for actionable work and discussion.
 
-## Phase 1: Foundation
+## Principles
 
-- ✅ Artifact scanning
-- ✅ SHA-256 fingerprinting
-- ✅ Metadata
-- ✅ Provenance records
-- ✅ Verification
+- Local-first; useful offline without accounts or hosted services.
+- Evidence should be inspectable, reproducible, and exportable.
+- Prefer open formats and documented schemas.
+- A hash proves byte equality against a recorded digest, not that a provenance claim is truthful.
+- Signatures authenticate a signer/key, not the truth or completeness of signed claims.
 
-## Phase 2: Provenance infrastructure
+## Phase 1 — Foundation (current alpha)
 
-- 🟡 Provenance graphs (ancestry and descendants; no visualization or input roles)
-- 🟡 Dataset lineage (datasets can be events' inputs and outputs; no record-level lineage)
-- ⬜ Signed attestations
-- 🟡 Export formats (one unsigned JSON format; no standard formats)
+- ✅ Artifact scanning and SHA-256 fingerprints
+- ✅ Artifact metadata and reference registration
+- ✅ Transformation event recording
+- ✅ Ancestry and downstream impact over recorded relationships
+- ✅ File verification against recorded fingerprints
+- ✅ Unsigned JSON evidence export
+- 🟡 Improve filesystem edge-case coverage and developer documentation
+- ⬜ Version and publish the evidence JSON Schema
+- ⬜ Add tamper detection for exported evidence and manifest digests
 
-## Phase 3: Ecosystem integrations
+## Phase 2 — Contributor-ready core
 
-- ⬜ Hugging Face
-- ⬜ MLflow
-- ⬜ PyTorch
-- ⬜ TensorFlow
-- ⬜ Training pipelines
+- ⬜ Mermaid provenance graph export
+- ⬜ Better filtering and query performance for growing histories
+- ⬜ Reproducible scan exclusions and filesystem behavior across platforms
+- ⬜ Release checklist, changelog discipline, and compatibility policy
+- ⬜ More runnable examples and beginner-friendly tasks
 
-## Phase 4: Advanced capabilities
+## Phase 3 — Interoperability
 
-- 🟡 Downstream impact analysis (reachability over recorded edges only)
-- ⬜ Continuous provenance
-- 🟡 CI/CD integration (`verify` exit codes; no packaged action)
-- ⬜ Organization-level workflows
+- ⬜ Evaluate and document mappings to SPDX AI concepts and CycloneDX
+- ⬜ Evaluate in-toto/SLSA provenance interoperability
+- ⬜ Add versioned import/export adapters with compatibility tests
+- ⬜ Explore optional integrations with model registries and ML pipelines
+
+## Phase 4 — Trust and scale
+
+- ⬜ Design signed attestations with a documented threat model and key lifecycle
+- ⬜ Verify signatures without overstating what they establish
+- ⬜ Improve lineage query performance for large provenance graphs
+- ⬜ Explore CI/CD integrations and organization-level workflows
+
+## What is intentionally not promised yet
+
+Automatic lineage discovery, safety scanning, signed attestations, standard-format compatibility, and hosted collaboration are not currently implemented. OpenOrigin records relationships that producers explicitly capture. Roadmap priorities may change based on contributor feedback and technical validation.
+
+## How to contribute
+
+Choose a small open issue, describe your proposed implementation in a comment, and wait for maintainer feedback before starting substantial work. Roadmap checkboxes are updated only after behavior is implemented, tested, and merged.
