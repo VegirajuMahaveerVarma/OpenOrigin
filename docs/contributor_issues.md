@@ -1,27 +1,38 @@
-# Suggested issues
+# Contributor issue map
 
-Open one of these as a GitHub issue before starting, so work is not duplicated.
+This page groups the current public GitHub issues by contribution size. GitHub issue status
+is authoritative; this document is an onboarding index, not a second issue tracker.
 
 ## Good first issues
 
-1. **Add `list --type`** to filter by artifact type. Include SDK support and tests.
-2. **Add `graph ID --format mermaid`** to render lineage. Escape labels safely.
-3. **Publish a JSON Schema for the evidence format** and validate exports against it in tests.
-4. **Find `.openorigin` in parent folders**, the way Git finds `.git`.
+- [#15 CLI examples for artifact filtering](https://github.com/arcphantom-opensource/OpenOrigin/issues/15)
+- [#16 Beginner SDK example for reference models](https://github.com/arcphantom-opensource/OpenOrigin/issues/16)
+- [#17 Safely reset a local database](https://github.com/arcphantom-opensource/OpenOrigin/issues/17)
+- [#18 Tests for invalid artifact-type filters](https://github.com/arcphantom-opensource/OpenOrigin/issues/18)
+- [#19 Installation troubleshooting guide](https://github.com/arcphantom-opensource/OpenOrigin/issues/19)
 
-## Intermediate
+## Core and intermediate engineering
 
-5. **Retract or correct events.** Keep history append-only: add a retraction record.
-6. **Edit metadata explicitly** (`annotate`), recording what changed.
-7. **`scan --exclude PATTERN`.** Patterns must be stored per artifact (schema migration) so
-   `verify` applies the same ones.
-8. **Input roles** such as `base_model` and `training_data` (schema migration).
-9. **Verify an evidence file**: recompute `content_sha256` and manifest digests.
-10. **Progress reporting and optional parallel hashing** for large artifacts.
-11. **Tests for Windows directory junctions** on real Windows runners.
+- [#4 Discover the database in parent directories](https://github.com/arcphantom-opensource/OpenOrigin/issues/4)
+- [#5 Append-only event retraction](https://github.com/arcphantom-opensource/OpenOrigin/issues/5)
+- [#6 Auditable artifact metadata annotation](https://github.com/arcphantom-opensource/OpenOrigin/issues/6)
+- [#7 Reproducible scan exclusion patterns](https://github.com/arcphantom-opensource/OpenOrigin/issues/7)
+- [#8 Semantic input roles for provenance edges](https://github.com/arcphantom-opensource/OpenOrigin/issues/8)
+- [#10 Progress reporting and optional parallel hashing](https://github.com/arcphantom-opensource/OpenOrigin/issues/10)
+- [#11 Windows junction and symlink behavior](https://github.com/arcphantom-opensource/OpenOrigin/issues/11)
+- [#12 Safe Hugging Face cache scanning](https://github.com/arcphantom-opensource/OpenOrigin/issues/12)
+- [#14 Recursive SQL for scalable lineage queries](https://github.com/arcphantom-opensource/OpenOrigin/issues/14)
 
-## Advanced (discuss the design first)
+## Evidence and interoperability
 
-12. **Safe Hugging Face cache support**: hash symlink targets inside a declared blob root.
-13. **Signed attestations**: key handling, trust model, and signature format.
-14. **Query lineage with recursive SQL** so large histories are not fully loaded.
+- [#3 Evidence JSON Schema](https://github.com/arcphantom-opensource/OpenOrigin/issues/3) — implemented in the v0.1 alpha; close after maintainer review.
+- [#9 Verify exported evidence files](https://github.com/arcphantom-opensource/OpenOrigin/issues/9) — implemented in the v0.1 alpha; close after maintainer review.
+- [#13 Signed provenance attestations](https://github.com/arcphantom-opensource/OpenOrigin/issues/13) — design discussion first; requires a threat model and key lifecycle.
+
+## Recently delivered
+
+- [#1 Artifact-type filtering](https://github.com/arcphantom-opensource/OpenOrigin/issues/1) — implemented.
+- [#2 Mermaid provenance graph export](https://github.com/arcphantom-opensource/OpenOrigin/issues/2) — implemented.
+
+Before closing delivered issues, confirm the linked implementation and CI checks, then close
+with a concise note describing the relevant commits and tests.
