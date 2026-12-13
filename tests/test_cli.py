@@ -137,6 +137,8 @@ def test_mermaid_graph_export(tmp_path):
     data_id = json.loads(run("register", "training-data", "--type", "dataset", "--json").stdout)["id"]
     output_id = json.loads(run("register", "tuned-model", "--type", "model", "--json").stdout)["id"]
     run("record", "fine_tuning", "-i", base_id, "-i", data_id, "-o", output_id)
+    benchmark_id = json.loads(run("register", "benchmark-data", "--type", "dataset", "--json").stdout)["id"]
+    run("record", "evaluation", "-i", output_id, "-i", benchmark_id)
 
     diagram = run("graph", output_id).stdout
     assert diagram.startswith("flowchart LR")
@@ -144,6 +146,8 @@ def test_mermaid_graph_export(tmp_path):
     assert f"a_{base_id} --> e_" in diagram
     assert f"a_{data_id} --> e_" in diagram
     assert f"--> a_{output_id}" in diagram
+    assert f"a_{benchmark_id}[" in diagram
+    assert "evaluation" in diagram
 
     destination = tmp_path / "lineage.mmd"
     run("graph", output_id, "--output", destination)
