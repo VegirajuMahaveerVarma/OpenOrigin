@@ -20,7 +20,7 @@ Status: ✅ implemented · 🟡 partial · ⬜ planned. Planned items have no co
 - ✅ Unsigned JSON evidence export
 - ✅ Versioned v0.1 evidence JSON Schema with structural validation tests
 - 🟡 Continue filesystem edge-case coverage and review documentation
-- ⬜ Add independent canonical-digest verification for imported evidence files
+- ✅ Verify evidence content digests, artifact manifest digests, summary fields, and graph references
 
 ## Phase 2 — Contributor-ready core
 
