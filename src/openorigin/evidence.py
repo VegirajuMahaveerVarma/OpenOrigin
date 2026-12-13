@@ -81,7 +81,13 @@ def verify_evidence_document(document: dict[str, Any]) -> bool:
                     [artifact["artifact_type"], artifact["name"], artifact["version"]]
                 )
                 identifier = f"ref_{sha256_bytes(reference_key)[:32]}"
-                if artifact["digest"] is not None or entries:
+                if (
+                    artifact["digest"] is not None
+                    or entries
+                    or artifact["file_count"] != 0
+                    or artifact["total_size"] != 0
+                    or artifact["complete"] is not False
+                ):
                     return False
             else:
                 digest = manifest_digest(kind, entries)
