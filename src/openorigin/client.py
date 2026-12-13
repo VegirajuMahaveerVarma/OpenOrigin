@@ -109,9 +109,16 @@ class OpenOrigin:
         with self._db.transaction() as connection:
             return metadata.resolve_artifact(connection, artifact_id)
 
-    def list_artifacts(self) -> list[Artifact]:
+    def list_artifacts(
+        self, *, artifact_type: ArtifactType | str | None = None
+    ) -> list[Artifact]:
+        """List artifacts, optionally filtering by their declared type."""
         with self._db.transaction() as connection:
-            return database.all_artifacts(connection)
+            artifacts = database.all_artifacts(connection)
+        if artifact_type is None:
+            return artifacts
+        checked_type = validate(ArtifactDetails, artifact_type=artifact_type).artifact_type
+        return [artifact for artifact in artifacts if artifact.artifact_type == checked_type]
 
     def files(self, artifact_id: str) -> tuple[FileRecord, ...]:
         with self._db.transaction() as connection:
