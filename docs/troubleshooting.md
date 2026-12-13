@@ -12,14 +12,9 @@ python -m pip show openorigin
 python -m pip install .
 ```
 
-As an alternative to the installed command, invoke the CLI through Python:
-
-```bash
-python -m openorigin --help
-```
-
-If that module invocation is unavailable in your installed version, use the virtual
-environment's Scripts (Windows) or bin (macOS/Linux) directory and ensure it is activated.
+Use the virtual environment's Scripts (Windows) or bin (macOS/Linux) directory and
+ensure it is activated. Reinstall with `python -m pip install .` from the repository
+root if the executable is missing.
 
 ## Installation fails
 
