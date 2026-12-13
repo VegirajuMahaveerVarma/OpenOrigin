@@ -2,6 +2,8 @@
 
 **Know where your AI came from. Verify how it was built.**
 
+[![Tests](https://github.com/arcphantom-opensource/OpenOrigin/actions/workflows/tests.yml/badge.svg)](https://github.com/arcphantom-opensource/OpenOrigin/actions/workflows/tests.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
+
 OpenOrigin is a local-first Python library and CLI that records where AI models and
 datasets came from, how they were transformed, and whether their files have changed.
 
@@ -162,7 +164,7 @@ OpenOrigin welcomes thoughtful contributions. Before starting work:
 5. Open a pull request using the repository template.
 
 For security vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
-See the [roadmap](ROADMAP.md) for planned work.
+See the [roadmap](ROADMAP.md) for planned work. New contributors can start with issues tagged [`good first issue`](https://github.com/arcphantom-opensource/OpenOrigin/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ## License
 
