@@ -190,7 +190,7 @@ def test_verify_evidence_detects_modified_export(tmp_path):
 @pytest.mark.parametrize("invalid_type", ["not-a-type", "MODEL", ""])
 def test_invalid_artifact_type_filter_cli(invalid_type):
     output = run("list", "--type", invalid_type, code=2).output
-    assert "artifact_type" in output or "input" in output
+    assert "type" in output.lower()
 
 
 def test_invalid_artifact_type_filter_sdk(origin):
