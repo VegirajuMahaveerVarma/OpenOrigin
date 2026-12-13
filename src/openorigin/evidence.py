@@ -94,8 +94,8 @@ def verify_evidence_document(document: dict[str, Any]) -> bool:
                     return False
                 if artifact["total_size"] != sum(item.size or 0 for item in entries):
                     return False
-                if artifact["complete"] != not any(
-                    item.entry_type in UNHASHED_TYPES for item in entries
+                if artifact["complete"] != (
+                    not any(item.entry_type in UNHASHED_TYPES for item in entries)
                 ):
                     return False
             if artifact["id"] != identifier or identifier in artifact_ids:
