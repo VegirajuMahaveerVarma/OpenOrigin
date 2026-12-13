@@ -125,7 +125,7 @@ origin.record_transformation(
 print(origin.verify(artifact.id).status)
 ```
 
-Runnable versions are in [`examples/`](examples/).
+Runnable versions are in [`examples/`](examples/), including an [offline reference-model registration example](examples/register_reference.py). See the [database maintenance guide](docs/database_maintenance.md) for safe backup/reset instructions and [troubleshooting](docs/troubleshooting.md) for common setup issues.
 
 ## What it does not do
 
