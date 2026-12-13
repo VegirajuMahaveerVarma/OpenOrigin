@@ -24,7 +24,7 @@ def scan(path, *args):
 
 def test_help_and_version():
     output = run("--help").output
-    for command in ("scan", "list", "inspect", "provenance", "graph", "verify", "record", "impact"):
+    for command in ("scan", "list", "inspect", "provenance", "graph", "verify", "verify-evidence", "record", "impact"):
         assert command in output
     assert __version__ in run("--version").output
 
@@ -149,3 +149,15 @@ def test_mermaid_graph_export(tmp_path):
     run("graph", output_id, "--output", destination)
     assert destination.read_text(encoding="utf-8") == diagram
     run("graph", output_id, "--output", destination, code=2)
+
+
+def test_verify_evidence_detects_modified_export(tmp_path):
+    artifact_id = json.loads(run("register", "sample", "--type", "model", "--json").stdout)["id"]
+    output = tmp_path / "evidence.json"
+    run("export", artifact_id, "--output", output)
+    assert "VERIFIED" in run("verify-evidence", output).output
+
+    document = json.loads(output.read_text(encoding="utf-8"))
+    document["subject"] = "tampered"
+    output.write_text(json.dumps(document), encoding="utf-8")
+    assert "INVALID" in run("verify-evidence", output, code=1).output
