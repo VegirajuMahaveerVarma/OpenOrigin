@@ -22,6 +22,7 @@ is authoritative; this document is an onboarding index, not a second issue track
 - [#11 Windows junction and symlink behavior](https://github.com/arcphantom-opensource/OpenOrigin/issues/11)
 - [#12 Safe Hugging Face cache scanning](https://github.com/arcphantom-opensource/OpenOrigin/issues/12)
 - [#14 Recursive SQL for scalable lineage queries](https://github.com/arcphantom-opensource/OpenOrigin/issues/14)
+- [#20 Windows reparse-point race hardening](https://github.com/arcphantom-opensource/OpenOrigin/issues/20)
 
 ## Evidence and interoperability
 
