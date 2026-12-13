@@ -34,6 +34,11 @@ is authoritative; this document is an onboarding index, not a second issue track
 
 - [#1 Artifact-type filtering](https://github.com/arcphantom-opensource/OpenOrigin/issues/1) — implemented.
 - [#2 Mermaid provenance graph export](https://github.com/arcphantom-opensource/OpenOrigin/issues/2) — implemented.
+- [#15 CLI examples for artifact filtering](https://github.com/arcphantom-opensource/OpenOrigin/issues/15) — documented in the getting-started guide.
+- [#16 Beginner SDK example for reference models](https://github.com/arcphantom-opensource/OpenOrigin/issues/16) — added `examples/register_reference.py`.
+- [#17 Safely reset a local database](https://github.com/arcphantom-opensource/OpenOrigin/issues/17) — documented in the database maintenance guide.
+- [#18 Tests for invalid artifact-type filters](https://github.com/arcphantom-opensource/OpenOrigin/issues/18) — CLI and SDK validation tests added.
+- [#19 Installation troubleshooting guide](https://github.com/arcphantom-opensource/OpenOrigin/issues/19) — added `docs/troubleshooting.md`.
 
 Before closing delivered issues, confirm the linked implementation and CI checks, then close
 with a concise note describing the relevant commits and tests.
