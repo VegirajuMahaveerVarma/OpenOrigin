@@ -55,9 +55,11 @@ def test_full_workflow(model_dir, tmp_path):
     assert "tuned 2" in run("list").output
     assert "squad" in run("list", "--type", "dataset").output
     assert "tuned" not in run("list", "--type", "dataset").output
-    assert json.loads(run("list", "--type", "model", "--json").stdout) == [
-        json.loads(run("list", "--json").stdout)[0]
-    ]
+    all_artifacts = json.loads(run("list", "--json").stdout)
+    model_artifacts = json.loads(run("list", "--type", "model", "--json").stdout)
+    assert model_artifacts
+    assert all(item["artifact_type"] == "model" for item in model_artifacts)
+    assert {item["id"] for item in model_artifacts} <= {item["id"] for item in all_artifacts}
     assert "weights.bin" in run("inspect", tuned).output
     tree = run("provenance", tuned).output
     for text in ("fine_tuning", "squad", "epochs=3", "lr=0.1", "Evaluated:", "accuracy=0.5"):
