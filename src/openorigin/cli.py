@@ -159,10 +159,14 @@ def register(
 
 
 @app.command("list")
-def list_command(context: typer.Context, as_json: JsonFlag = False) -> None:
-    """List registered artifacts."""
+def list_command(
+    context: typer.Context,
+    artifact_type: TypeOption = None,
+    as_json: JsonFlag = False,
+) -> None:
+    """List registered artifacts, optionally filtered by type."""
     with _errors():
-        artifacts = _open(context).list_artifacts()
+        artifacts = _open(context).list_artifacts(artifact_type=artifact_type)
         if as_json:
             _json([a.model_dump(mode="json") for a in artifacts])
         elif not artifacts:
