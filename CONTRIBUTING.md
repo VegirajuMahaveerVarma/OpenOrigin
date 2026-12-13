@@ -1,46 +1,78 @@
-# Contributing
+# Contributing to OpenOrigin
 
-Thank you for helping. Beginners are welcome.
+Beginners are welcome. Documentation, tests, examples, and small CLI improvements are valuable contributions.
 
-## Choosing work
+## 1. Choose a task
 
-Pick an [open issue](docs/contributor_issues.md) and comment on it before starting. For new
-features or format changes, open an issue to discuss the design first.
+- Browse [open issues](https://github.com/arcphantom-opensource/OpenOrigin/issues).
+- Start with issues marked `good first issue` or `documentation`.
+- Comment on the issue with your proposed approach and wait for maintainer feedback before starting.
+- For a new feature or format change, open an issue first so the design can be discussed.
 
-## Set up
+## 2. Set up your environment
 
-Fork on GitHub, then:
+Python 3.11 or newer is required.
 
 ```bash
-git clone https://github.com/<your-username>/openorigin.git
-cd openorigin
+git clone https://github.com/arcphantom-opensource/OpenOrigin.git
+cd OpenOrigin
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
 ```
 
-## Check your work
+Activate the environment:
+
+- Windows CMD: `.venv\Scripts\activate.bat`
+- PowerShell: `.venv\Scripts\Activate.ps1`
+- macOS/Linux: `source .venv/bin/activate`
+
+Install the package and development dependencies:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+## 3. Run the checks
 
 ```bash
 pytest
 ruff check .
-ruff format .
+ruff format --check .
+python -m pip install build
+python -m build
 ```
 
-Optionally, `pip install pre-commit && pre-commit install` runs the checks on each commit.
+Use temporary directories and temporary SQLite databases in tests. Tests should be deterministic, local, and must not require network access, credentials, or large model files.
 
-## Branches and pull requests
+## 4. Create a focused branch
 
-Branch from `main` as `feat/…`, `fix/…`, `docs/…` or `test/…`. Keep each pull request to one
-change, explain why, link the issue, and complete the checklist. CI must pass and a
-maintainer must review before merging.
+```bash
+git switch -c feat/short-description
+# or fix/..., docs/..., test/...
+```
 
-## Expectations
+Keep a pull request focused on one issue or one tightly related change. Include tests for behavior changes and update docs or CLI help when user-visible behavior changes.
 
-- Type hints and docstrings on public code.
-- Tests for new behaviour, using temporary directories and databases.
-- No new dependency without a stated reason.
-- Do not advertise what is not implemented, and do not weaken "fail closed" behaviour.
-- Schema changes are new migrations. Digest changes need a new manifest format version.
-- Never commit databases, model weights, datasets, keys or tokens.
-- You are responsible for understanding and testing what you submit, however it was written.
+## 5. Open a pull request
+
+- Explain the problem and why the change is useful.
+- Link the related issue (for example, `Closes #12`).
+- Describe how you tested it.
+- Mention edge cases, limitations, and compatibility implications.
+- Complete the pull request checklist.
+- Wait for CI and maintainer review before merge.
+
+## Contribution expectations
+
+- Add type hints and docstrings to public APIs.
+- Do not add dependencies without explaining why.
+- Do not weaken fail-closed behavior for filesystem and integrity checks.
+- Database schema changes require migrations; digest changes require a manifest format version.
+- Never commit databases, model weights, datasets, keys, or tokens.
+- Be precise: hashes verify bytes against recorded digests; they do not prove provenance claims are true.
+
+## Security
+
+Do not report vulnerabilities in public issues. Follow [SECURITY.md](SECURITY.md).
+
+OpenOrigin is early alpha. APIs and evidence formats may change before a stable release. Please do not treat the current database or JSON representation as a permanent compatibility contract.
