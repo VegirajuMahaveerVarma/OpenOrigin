@@ -15,7 +15,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 - Artifact-type filtering with `openorigin list --type`.
 - Mermaid provenance graph export with `openorigin graph`.
 - Versioned evidence JSON Schema bundled in the package.
-- `openorigin verify-evidence` to check an export's canonical content digest.
+- `openorigin verify-evidence` to check canonical content digests, artifact manifest digests,
+  summary fields, and graph references.
 - Contributor onboarding guide, project roadmap, pull request template and issue templates.
 
 ### Changed
