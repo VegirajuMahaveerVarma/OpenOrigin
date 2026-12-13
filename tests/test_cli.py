@@ -24,7 +24,9 @@ def scan(path, *args):
 
 def test_help_and_version():
     output = run("--help").output
-    for command in ("scan", "list", "inspect", "provenance", "graph", "verify", "verify-evidence", "record", "impact"):
+    for command in (
+        "scan", "list", "inspect", "provenance", "graph", "verify", "verify-evidence", "record", "impact"
+    ):
         assert command in output
     assert __version__ in run("--version").output
 
@@ -133,11 +135,19 @@ def test_closed_pipe_is_not_reported_as_an_error(tmp_path):
 
 
 def test_mermaid_graph_export(tmp_path):
-    base_id = json.loads(run("register", "base-model", "--type", "model", "--json").stdout)["id"]
-    data_id = json.loads(run("register", "training-data", "--type", "dataset", "--json").stdout)["id"]
-    output_id = json.loads(run("register", "tuned-model", "--type", "model", "--json").stdout)["id"]
+    base_id = json.loads(
+        run("register", "base-model", "--type", "model", "--json").stdout
+    )["id"]
+    data_id = json.loads(
+        run("register", "training-data", "--type", "dataset", "--json").stdout
+    )["id"]
+    output_id = json.loads(
+        run("register", "tuned-model", "--type", "model", "--json").stdout
+    )["id"]
     run("record", "fine_tuning", "-i", base_id, "-i", data_id, "-o", output_id)
-    benchmark_id = json.loads(run("register", "benchmark-data", "--type", "dataset", "--json").stdout)["id"]
+    benchmark_id = json.loads(
+        run("register", "benchmark-data", "--type", "dataset", "--json").stdout
+    )["id"]
     run("record", "evaluation", "-i", output_id, "-i", benchmark_id)
 
     diagram = run("graph", output_id).stdout
@@ -156,7 +166,9 @@ def test_mermaid_graph_export(tmp_path):
 
 
 def test_verify_evidence_detects_modified_export(tmp_path):
-    artifact_id = json.loads(run("register", "sample", "--type", "model", "--json").stdout)["id"]
+    artifact_id = json.loads(
+        run("register", "sample", "--type", "model", "--json").stdout
+    )["id"]
     output = tmp_path / "evidence.json"
     run("export", artifact_id, "--output", output)
     assert "VERIFIED" in run("verify-evidence", output).output
