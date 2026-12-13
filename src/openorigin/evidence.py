@@ -52,3 +52,22 @@ def build_evidence(connection: sqlite3.Connection, identifier: str) -> dict[str,
         "content_sha256": sha256_bytes(canonical_json(content)),
         **content,
     }
+
+
+def verify_evidence_document(document: dict[str, Any]) -> bool:
+    """Return whether an unsigned evidence document's content digest matches.
+
+    This detects accidental or uncoordinated edits. It is not authentication: an
+    editor can change the content and recompute the digest.
+    """
+    if document.get("format") != EVIDENCE_FORMAT or document.get("authenticated") is not False:
+        return False
+    required = ("subject", "artifacts", "events", "content_sha256")
+    if any(key not in document for key in required):
+        return False
+    content = {key: document[key] for key in ("subject", "artifacts", "events")}
+    try:
+        expected = sha256_bytes(canonical_json(content))
+    except (TypeError, ValueError, RecursionError):
+        return False
+    return document["content_sha256"] == expected
