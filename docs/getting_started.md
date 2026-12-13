@@ -34,6 +34,8 @@ openorigin provenance <tuned-id>   # where did it come from?
 openorigin impact <dataset-id>     # what was built from this?
 openorigin verify <tuned-id>       # do the files still match?
 openorigin export <tuned-id> -o evidence.json
+openorigin graph <tuned-id>             # Mermaid flowchart
+openorigin verify-evidence evidence.json # check the export's content digest
 ```
 
 `verify` exits `0` when verified, `1` when it is not, and `2` on errors, so it can gate a
@@ -46,3 +48,13 @@ script. `--path` checks a copy somewhere else.
 - **Metadata is not overwritten.** Re-scanning can fill blank fields but not replace values.
 - **Events cannot yet be edited or deleted.** Check IDs before recording.
 - **The database is per folder** by default. Use `OPENORIGIN_DB` to share one.
+
+
+## Evidence format and verification
+
+The versioned structural schema is bundled at `openorigin/evidence-v0.1.schema.json` and
+published in the source tree. It checks document shape and allowed fields. Run
+`openorigin verify-evidence FILE` to recompute the SHA-256 digest over the canonical
+`subject`, `artifacts`, and `events` content. This catches changes that do not also
+recompute the digest; it is not a signature, and anyone who edits the document can
+recompute an unsigned digest.
