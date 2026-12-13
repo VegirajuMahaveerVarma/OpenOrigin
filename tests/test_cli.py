@@ -185,3 +185,16 @@ def test_verify_evidence_detects_modified_export(tmp_path):
     document["subject"] = "tampered"
     output.write_text(json.dumps(document), encoding="utf-8")
     assert "INVALID" in run("verify-evidence", output, code=1).output
+
+
+@pytest.mark.parametrize("invalid_type", ["not-a-type", "MODEL", ""])
+def test_invalid_artifact_type_filter_cli(invalid_type):
+    output = run("list", "--type", invalid_type, code=2).output
+    assert "artifact_type" in output or "input" in output
+
+
+def test_invalid_artifact_type_filter_sdk(origin):
+    from openorigin.exceptions import InvalidInputError
+
+    with pytest.raises(InvalidInputError):
+        origin.list_artifacts(artifact_type="not-a-type")
