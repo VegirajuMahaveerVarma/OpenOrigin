@@ -318,7 +318,7 @@ def _mermaid(history: History) -> str:
             lines.append(f"    a_{source} --> {event_node}")
         for target in event.outputs:
             lines.append(f"    {event_node} --> a_{target}")
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 @app.command()
@@ -366,6 +366,27 @@ def verify(
             typer.echo(", ".join(f"{len(getattr(report, g))} {g}" for g in (*groups, "unchanged")))
     if not report.ok:
         raise typer.Exit(1)
+
+
+@app.command("verify-evidence")
+def verify_evidence_command(
+    document: Annotated[Path, typer.Argument(help="Unsigned evidence JSON file.")],
+) -> None:
+    """Check the content digest of an exported evidence JSON document."""
+    with _errors():
+        try:
+            data = json.loads(document.read_text(encoding="utf-8"))
+        except (ValueError, RecursionError) as error:
+            raise InvalidInputError(f"{document} is not valid JSON: {error}") from error
+        if not isinstance(data, dict):
+            raise InvalidInputError("Evidence document must contain a JSON object")
+        from openorigin.evidence import verify_evidence_document
+
+        if verify_evidence_document(data):
+            typer.echo("VERIFIED  evidence content digest matches")
+        else:
+            typer.echo("INVALID  evidence format or content digest mismatch")
+            raise typer.Exit(1)
 
 
 @app.command()
