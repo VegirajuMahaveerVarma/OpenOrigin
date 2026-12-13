@@ -53,6 +53,11 @@ def test_full_workflow(model_dir, tmp_path):
     run("record", "evaluation", "-i", tuned, "--meta", "accuracy=0.5")
 
     assert "tuned 2" in run("list").output
+    assert "squad" in run("list", "--type", "dataset").output
+    assert "tuned" not in run("list", "--type", "dataset").output
+    assert json.loads(run("list", "--type", "model", "--json").stdout) == [
+        json.loads(run("list", "--json").stdout)[0]
+    ]
     assert "weights.bin" in run("inspect", tuned).output
     tree = run("provenance", tuned).output
     for text in ("fine_tuning", "squad", "epochs=3", "lr=0.1", "Evaluated:", "accuracy=0.5"):
