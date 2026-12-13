@@ -29,6 +29,7 @@ knowledge tends to live in notebooks, chat threads, and people's memory.
   events with structured metadata.
 - **Trace** ancestry, and list recorded downstream artifacts (`impact`).
 - **Export** a deterministic, unsigned JSON evidence record.
+- **Visualize** recorded ancestry as a Mermaid flowchart (`openorigin graph ID`).
 - Works offline. Nothing is uploaded.
 
 ## How it fits together
@@ -88,6 +89,7 @@ openorigin verify art_1234abcd      # use the ID (or 8+ character prefix) shown 
 | `list`, `inspect ID` | Browse artifacts and file fingerprints |
 | `record TYPE -i ID -o ID` | Record a transformation |
 | `provenance ID` | Show the ancestry tree |
+| `graph ID` | Export the ancestry as Mermaid flowchart syntax |
 | `verify ID [--path DIR]` | Check files; exit code 1 unless verified |
 | `impact ID` | List recorded downstream artifacts |
 | `export ID [-o FILE]` | Write the evidence JSON |
@@ -126,6 +128,7 @@ Runnable versions are in [`examples/`](examples/).
 - **It does not prove claims are true.** A hash shows files match a recorded value. It says
   nothing about whether the recorded history is honest or complete.
 - **It does not sign anything.** Anyone who can edit the database can rewrite history.
+- **The JSON Schema checks structure, not integrity semantics.** Consumers must independently recompute `content_sha256` over canonicalized `subject`, `artifacts`, and `events` to check for accidental changes.
 - **It does not discover lineage.** It knows only what you record.
 - **It does not check safety.** A verified file can still be malicious.
 - **It skips `.git` and `.openorigin` directories**, so changes there are not detected.
@@ -149,9 +152,11 @@ docs/             architecture, guide, principles, contributor issues
 | Scanning, fingerprints, metadata, verification | Implemented |
 | Transformation events, ancestry, basic impact | Implemented |
 | Unsigned evidence export | Implemented |
+| Mermaid ancestry export | Implemented |
+| Versioned evidence JSON Schema | Implemented (structural validation only) |
 | Signatures, standard formats, integrations | Not implemented |
 
-See [ROADMAP.md](ROADMAP.md).
+See [ROADMAP.md](ROADMAP.md). The published schema is [evidence-v0.1.schema.json](src/openorigin/evidence-v0.1.schema.json).
 
 ## Contributing
 
