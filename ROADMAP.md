@@ -18,13 +18,13 @@ Status: ✅ implemented · 🟡 partial · ⬜ planned. Planned items have no co
 - ✅ Ancestry and downstream impact over recorded relationships
 - ✅ File verification against recorded fingerprints
 - ✅ Unsigned JSON evidence export
+- ✅ Versioned v0.1 evidence JSON Schema with structural validation tests
 - 🟡 Improve filesystem edge-case coverage and developer documentation
-- ⬜ Version and publish the evidence JSON Schema
-- ⬜ Add tamper detection for exported evidence and manifest digests
+- ⬜ Add independent canonical-digest verification for imported evidence files
 
 ## Phase 2 — Contributor-ready core
 
-- ⬜ Mermaid provenance graph export
+- ✅ Mermaid provenance graph export
 - ⬜ Better filtering and query performance for growing histories
 - ⬜ Reproducible scan exclusions and filesystem behavior across platforms
 - ⬜ Release checklist, changelog discipline, and compatibility policy
