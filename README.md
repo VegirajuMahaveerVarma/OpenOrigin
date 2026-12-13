@@ -16,7 +16,7 @@ knowledge tends to live in notebooks, chat threads, and people's memory.
 
 ## Vision and mission
 
-**Vision:** the history of any AI artifact can be traced, inspected, and checked.
+**Vision:** the history of any AI artifact can be traced, inspected, and checked.  
 **Mission:** build open, interoperable infrastructure for that, starting small and verifiable.
 
 ## Features
@@ -51,11 +51,22 @@ flowchart LR
 Requires Python 3.11+. OpenOrigin is not published on PyPI; install from source:
 
 ```bash
-git clone https://github.com/OWNER/openorigin.git   # replace OWNER
-cd openorigin
+git clone https://github.com/arcphantom-opensource/OpenOrigin.git
+cd OpenOrigin
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install .
+# Windows CMD:
+.venv\Scripts\activate
+# macOS/Linux:
+# source .venv/bin/activate
+python -m pip install .
+```
+
+For development, install the test and lint dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+pytest
+ruff check .
 ```
 
 ## Quick start
@@ -80,13 +91,14 @@ openorigin verify art_1234abcd      # use the ID (or 8+ character prefix) shown 
 | `export ID [-o FILE]` | Write the evidence JSON |
 
 ```bash
-openorigin register some-base-model --version 1.0 --type model     # prints ref_...
+openorigin register some-base-model --version 1.0 --type model
 openorigin record fine_tuning -i ref_1234abcd -o art_5678ef90 --meta epochs=3
 openorigin provenance art_5678ef90
 ```
 
-Run `openorigin COMMAND --help` for options. The database is `./.openorigin/openorigin.db`
-unless you pass `--db` (before the command) or set `OPENORIGIN_DB`.
+Run `openorigin COMMAND --help` for options. The database is
+`./.openorigin/openorigin.db` unless you pass `--db` (before the command) or set
+`OPENORIGIN_DB`.
 
 ## Python SDK
 
@@ -141,10 +153,16 @@ See [ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[suggested issues](docs/contributor_issues.md). Participation is governed by the
-[Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities as described in
-[SECURITY.md](SECURITY.md).
+OpenOrigin welcomes thoughtful contributions. Before starting work:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Browse [open issues](https://github.com/arcphantom-opensource/OpenOrigin/issues).
+3. Comment with your proposed approach and wait for maintainer assignment.
+4. Make a focused change, add or update tests, and run the checks locally.
+5. Open a pull request using the repository template.
+
+For security vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
+See the [roadmap](ROADMAP.md) for planned work.
 
 ## License
 
