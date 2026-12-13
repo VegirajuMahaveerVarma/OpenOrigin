@@ -11,7 +11,8 @@ import sqlite3
 from typing import Any
 
 from openorigin import database
-from openorigin.fingerprint import canonical_json, sha256_bytes
+from openorigin.fingerprint import canonical_json, manifest_digest, sha256_bytes
+from openorigin.schemas import ArtifactKind, EntryType, FileRecord, UNHASHED_TYPES
 from openorigin.provenance import get_history
 
 EVIDENCE_FORMAT = "openorigin.evidence/v0.1"
@@ -55,10 +56,10 @@ def build_evidence(connection: sqlite3.Connection, identifier: str) -> dict[str,
 
 
 def verify_evidence_document(document: dict[str, Any]) -> bool:
-    """Return whether an unsigned evidence document's content digest matches.
+    """Verify evidence content, artifact manifests, and recorded graph references.
 
-    This detects accidental or uncoordinated edits. It is not authentication: an
-    editor can change the content and recompute the digest.
+    This detects accidental edits and inconsistent digests. It is not authentication:
+    an editor can change the claims and recompute every unsigned digest.
     """
     if document.get("format") != EVIDENCE_FORMAT or document.get("authenticated") is not False:
         return False
@@ -68,6 +69,44 @@ def verify_evidence_document(document: dict[str, Any]) -> bool:
     content = {key: document[key] for key in ("subject", "artifacts", "events")}
     try:
         expected = sha256_bytes(canonical_json(content))
-    except (TypeError, ValueError, RecursionError):
+        if document["content_sha256"] != expected:
+            return False
+
+        artifact_ids: set[str] = set()
+        for artifact in document["artifacts"]:
+            kind = ArtifactKind(artifact["kind"])
+            entries = tuple(FileRecord.model_validate(item) for item in artifact["files"])
+            if kind == ArtifactKind.REFERENCE:
+                reference_key = canonical_json(
+                    [artifact["artifact_type"], artifact["name"], artifact["version"]]
+                )
+                identifier = f"ref_{sha256_bytes(reference_key)[:32]}"
+                if artifact["digest"] is not None or entries:
+                    return False
+            else:
+                digest = manifest_digest(kind, entries)
+                identifier = f"art_{digest[:32]}"
+                if artifact["digest"] != digest:
+                    return False
+                if artifact["file_count"] != sum(
+                    item.entry_type == EntryType.FILE for item in entries
+                ):
+                    return False
+                if artifact["total_size"] != sum(item.size or 0 for item in entries):
+                    return False
+                if artifact["complete"] != not any(
+                    item.entry_type in UNHASHED_TYPES for item in entries
+                ):
+                    return False
+            if artifact["id"] != identifier or identifier in artifact_ids:
+                return False
+            artifact_ids.add(identifier)
+
+        if document["subject"] not in artifact_ids:
+            return False
+        for event in document["events"]:
+            if not set(event["inputs"] + event["outputs"]) <= artifact_ids:
+                return False
+    except (KeyError, TypeError, ValueError, RecursionError):
         return False
-    return document["content_sha256"] == expected
+    return True
