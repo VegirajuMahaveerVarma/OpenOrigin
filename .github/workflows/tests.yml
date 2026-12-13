@@ -50,3 +50,4 @@ jobs:
           python -m venv /tmp/wheel
           /tmp/wheel/bin/pip install dist/*.whl
           /tmp/wheel/bin/openorigin --version
+          /tmp/wheel/bin/python -c "from importlib.resources import files; assert files('openorigin').joinpath('evidence-v0.1.schema.json').is_file()"
