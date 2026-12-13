@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openorigin.dev/schemas/evidence-v0.1.schema.json",
+  "$id": "https://github.com/arcphantom-opensource/OpenOrigin/blob/main/src/openorigin/evidence-v0.1.schema.json",
   "title": "OpenOrigin unsigned evidence export v0.1",
   "description": "Validates the structure and self-consistency of an OpenOrigin unsigned evidence document. It cannot establish that provenance claims are truthful.",
   "type": "object",
