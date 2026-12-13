@@ -55,6 +55,7 @@ script. `--path` checks a copy somewhere else.
 The versioned structural schema is bundled at `openorigin/evidence-v0.1.schema.json` and
 published in the source tree. It checks document shape and allowed fields. Run
 `openorigin verify-evidence FILE` to recompute the SHA-256 digest over the canonical
-`subject`, `artifacts`, and `events` content. This catches changes that do not also
-recompute the digest; it is not a signature, and anyone who edits the document can
-recompute an unsigned digest.
+`subject`, `artifacts`, and `events` content, validate each artifact's manifest digest and
+summary fields, and check that event endpoints reference included artifacts. This catches
+inconsistent or casually edited evidence; it is not a signature, and anyone who edits the
+claims can recompute unsigned digests.
