@@ -146,7 +146,7 @@ Runnable versions are in [`examples/`](examples/).
 src/openorigin/   library and CLI
 tests/            pytest suite
 examples/         runnable scripts
-docs/             architecture, guide, principles, contributor issues
+docs/             architecture, guide, principles, contributor issues, release checklist
 ```
 
 ## Implementation status
@@ -171,6 +171,8 @@ OpenOrigin welcomes thoughtful contributions. Before starting work:
 3. Comment with your proposed approach and wait for maintainer assignment.
 4. Make a focused change, add or update tests, and run the checks locally.
 5. Open a pull request using the repository template.
+
+See [docs/release_checklist.md](docs/release_checklist.md) for the release process.
 
 For security vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
 See the [roadmap](ROADMAP.md) for planned work. New contributors can start with issues tagged [`good first issue`](https://github.com/arcphantom-opensource/OpenOrigin/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
