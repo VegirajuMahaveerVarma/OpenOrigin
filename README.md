@@ -78,6 +78,9 @@ ruff check .
 openorigin scan ./my-model --name my-model --type model
 openorigin list
 openorigin verify art_1234abcd      # use the ID (or 8+ character prefix) shown by list
+openorigin graph art_1234abcd       # print Mermaid ancestry
+openorigin export art_1234abcd -o evidence.json
+openorigin verify-evidence evidence.json
 ```
 
 ## CLI
@@ -91,6 +94,7 @@ openorigin verify art_1234abcd      # use the ID (or 8+ character prefix) shown 
 | `provenance ID` | Show the ancestry tree |
 | `graph ID` | Export the ancestry as Mermaid flowchart syntax |
 | `verify ID [--path DIR]` | Check files; exit code 1 unless verified |
+| `verify-evidence FILE` | Check an exported evidence document's content digest |
 | `impact ID` | List recorded downstream artifacts |
 | `export ID [-o FILE]` | Write the evidence JSON |
 
