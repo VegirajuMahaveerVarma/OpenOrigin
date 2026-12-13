@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from html import escape
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Annotated, Any
@@ -302,14 +303,20 @@ def _print_history(history: History) -> None:
 def _mermaid(history: History) -> str:
     """Render recorded ancestry as a Mermaid flowchart."""
     artifacts = {item.id: item for item in (history.artifact, *history.ancestors)}
+    identifiers = set(artifacts)
+    for event in history.events:
+        identifiers.update(event.inputs)
+        identifiers.update(event.outputs)
     lines = ["flowchart LR"]
 
     def label(value: str) -> str:
-        return value.replace("&", "&amp;").replace('"', "&quot;").replace("|", "&#124;")
+        return escape(value).replace("|", "&#124;")
 
-    for identifier, artifact in sorted(artifacts.items()):
+    for identifier in sorted(identifiers):
+        artifact = artifacts.get(identifier)
+        name = artifact.label if artifact is not None else identifier
         node = "a_" + identifier
-        lines.append(f'    {node}["{label(artifact.label)}<br/>{identifier[:16]}"]')
+        lines.append(f'    {node}["{label(name)}<br/>{identifier[:16]}"]')
     for event in history.events:
         event_node = "e_" + event.id
         event_label = f"{event.event_type}<br/>{event.id[:16]}"
