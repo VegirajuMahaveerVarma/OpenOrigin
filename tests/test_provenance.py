@@ -110,7 +110,6 @@ def test_evidence_redacts_absolute_link_targets(origin, model_dir, tmp_path, sym
     assert "private.txt" not in str(origin.export_evidence(artifact.id))
 
 
-
 def test_evidence_verification_detects_manifest_tampering(origin, model_dir):
     from openorigin.evidence import verify_evidence_document
     from openorigin.fingerprint import canonical_json, sha256_bytes
