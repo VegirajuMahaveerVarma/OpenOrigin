@@ -19,7 +19,7 @@ Status: ✅ implemented · 🟡 partial · ⬜ planned. Planned items have no co
 - ✅ File verification against recorded fingerprints
 - ✅ Unsigned JSON evidence export
 - ✅ Versioned v0.1 evidence JSON Schema with structural validation tests
-- 🟡 Continue filesystem edge-case coverage and review documentation
+- 🟡 Continue filesystem edge-case coverage; Windows reparse-point race hardening is tracked in [#20](https://github.com/arcphantom-opensource/OpenOrigin/issues/20)
 - ✅ Verify evidence content digests, artifact manifest digests, summary fields, and graph references
 
 ## Phase 2 — Contributor-ready core
