@@ -299,6 +299,45 @@ def _print_history(history: History) -> None:
             typer.echo(f"     {_safe(key)}={_safe(json.dumps(value))}")
 
 
+def _mermaid(history: History) -> str:
+    """Render recorded ancestry as a Mermaid flowchart."""
+    artifacts = {item.id: item for item in (history.artifact, *history.ancestors)}
+    lines = ["flowchart LR"]
+
+    def label(value: str) -> str:
+        return value.replace("&", "&amp;").replace('"', "&quot;").replace("|", "&#124;")
+
+    for identifier, artifact in sorted(artifacts.items()):
+        node = "a_" + identifier
+        lines.append(f'    {node}["{label(artifact.label)}<br/>{identifier[:16]}"]')
+    for event in history.events:
+        event_node = "e_" + event.id
+        event_label = f"{event.event_type}<br/>{event.id[:16]}"
+        lines.append(f'    {event_node}{{"{label(event_label)}"}}')
+        for source in event.inputs:
+            lines.append(f"    a_{source} --> {event_node}")
+        for target in event.outputs:
+            lines.append(f"    {event_node} --> a_{target}")
+    return "\\n".join(lines) + "\\n"
+
+
+@app.command()
+def graph(
+    context: typer.Context,
+    artifact_id: ArtifactId,
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Write to a new file.")] = None,
+) -> None:
+    """Export the recorded ancestry graph as Mermaid flowchart syntax."""
+    with _errors():
+        rendered = _mermaid(_open(context).history(artifact_id))
+        if output is None:
+            typer.echo(rendered, nl=False)
+            return
+        with output.open("x", encoding="utf-8") as handle:
+            handle.write(rendered)
+        typer.echo(f"Wrote {_safe(str(output))}")
+
+
 @app.command()
 def verify(
     context: typer.Context,
