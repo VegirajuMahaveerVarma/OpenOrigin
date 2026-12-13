@@ -109,9 +109,7 @@ class OpenOrigin:
         with self._db.transaction() as connection:
             return metadata.resolve_artifact(connection, artifact_id)
 
-    def list_artifacts(
-        self, *, artifact_type: ArtifactType | str | None = None
-    ) -> list[Artifact]:
+    def list_artifacts(self, *, artifact_type: ArtifactType | str | None = None) -> list[Artifact]:
         """List artifacts, optionally filtering by their declared type."""
         with self._db.transaction() as connection:
             artifacts = database.all_artifacts(connection)
