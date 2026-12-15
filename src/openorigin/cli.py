@@ -215,6 +215,7 @@ def record(
     occurred_at: Annotated[
         str | None, typer.Option(help="ISO 8601 time with a timezone offset.")
     ] = None,
+    as_json: JsonFlag = False,
 ) -> None:
     """Record a transformation linking input artifacts to output artifacts."""
     with _errors():
@@ -225,6 +226,9 @@ def record(
             metadata=_read_metadata(config, meta or []),
             occurred_at=occurred_at,
         )
+        if as_json:
+            _json(event.model_dump(mode="json"))
+            return
         typer.echo(f"Recorded {_describe_event(event)}")
 
 
