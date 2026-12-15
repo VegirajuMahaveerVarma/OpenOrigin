@@ -198,3 +198,32 @@ def test_invalid_artifact_type_filter_sdk(origin):
 
     with pytest.raises(InvalidInputError):
         origin.list_artifacts(artifact_type="not-a-type")
+
+
+def test_record_json_output():
+    base_id = json.loads(
+        run("register", "base-model", "--type", "model", "--json").stdout
+    )["id"]
+    output_id = json.loads(
+        run("register", "tuned-model", "--type", "model", "--json").stdout
+    )["id"]
+
+    event = json.loads(
+        run(
+            "record",
+            "fine_tuning",
+            "--input",
+            base_id,
+            "--output",
+            output_id,
+            "--meta",
+            "epochs=2",
+            "--json",
+        ).stdout
+    )
+
+    assert event["event_type"] == "fine_tuning"
+    assert event["inputs"] == [base_id]
+    assert event["outputs"] == [output_id]
+    assert event["metadata"] == {"epochs": 2}
+    assert event["id"]
