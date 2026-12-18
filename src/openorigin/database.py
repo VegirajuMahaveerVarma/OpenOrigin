@@ -189,9 +189,7 @@ def all_events(connection: sqlite3.Connection) -> list[TransformationEvent]:
     return events
 
 
-def history_events(
-    connection: sqlite3.Connection, artifact_id: str
-) -> list[TransformationEvent]:
+def history_events(connection: sqlite3.Connection, artifact_id: str) -> list[TransformationEvent]:
     """Load only events in an artifact's lineage and its direct evaluations."""
     rows = connection.execute(
         """
@@ -259,9 +257,7 @@ def downstream_events(
     return _events_from_endpoint_rows(rows)
 
 
-def artifacts_by_ids(
-    connection: sqlite3.Connection, identifiers: set[str]
-) -> tuple[Artifact, ...]:
+def artifacts_by_ids(connection: sqlite3.Connection, identifiers: set[str]) -> tuple[Artifact, ...]:
     """Fetch only the requested artifacts, avoiding a full-table scan."""
     if not identifiers:
         return ()
@@ -270,9 +266,7 @@ def artifacts_by_ids(
     for start in range(0, len(ids), 900):
         batch = ids[start : start + 900]
         placeholders = ", ".join("?" for _ in batch)
-        rows = connection.execute(
-            f"SELECT * FROM artifacts WHERE id IN ({placeholders})", batch
-        )
+        rows = connection.execute(f"SELECT * FROM artifacts WHERE id IN ({placeholders})", batch)
         artifacts.extend(Artifact.model_validate(dict(row)) for row in rows)
     return tuple(sorted(artifacts, key=lambda item: (item.created_at, item.id)))
 
