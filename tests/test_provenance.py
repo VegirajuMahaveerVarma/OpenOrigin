@@ -123,8 +123,6 @@ def test_evidence_verification_detects_manifest_tampering(origin, model_dir):
     document["content_sha256"] = sha256_bytes(canonical_json(content))
     assert not verify_evidence_document(document)
 
-
-
 def test_targeted_history_preserves_complete_multi_output_event(origin):
     source = origin.register("source", artifact_type="dataset")
     first = origin.register("first", artifact_type="model")
@@ -159,9 +157,7 @@ def test_targeted_impact_follows_all_outputs(origin):
         input_artifacts=source.id,
         output_artifact=[first.id, second.id],
     )
-    origin.record_transformation(
-        "conversion", input_artifacts=second.id, output_artifact=final.id
-    )
+    origin.record_transformation("conversion", input_artifacts=second.id, output_artifact=final.id)
 
     report = origin.impact(source.id)
     assert {item.id for item in report.artifacts} == {first.id, second.id, final.id}
