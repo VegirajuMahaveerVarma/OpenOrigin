@@ -105,15 +105,18 @@ def test_actionable_errors(model_dir, tmp_path):
     assert not (tmp_path / ".openorigin").exists()
     assert "does not exist" in run("scan", tmp_path / "nope", code=2).output
     artifact = scan(model_dir)
-    assert "key=value" in run(
-        "record",
-        "other",
-        "-o",
-        artifact,
-        "--meta",
-        "bad",
-        code=2,
-    ).output
+    assert (
+        "key=value"
+        in run(
+            "record",
+            "other",
+            "-o",
+            artifact,
+            "--meta",
+            "bad",
+            code=2,
+        ).output
+    )
     (tmp_path / "bad.json").write_text("[1]")
     run(
         "record",
@@ -152,9 +155,7 @@ def test_closed_pipe_is_not_reported_as_an_error(tmp_path):
     for index in range(2000):
         (tmp_path / f"file-{index:05}.txt").write_text("x")
     database = tmp_path / "state" / "db"
-    artifact = json.loads(
-        run("--db", database, "scan", tmp_path, "--json").stdout
-    )["id"]
+    artifact = json.loads(run("--db", database, "scan", tmp_path, "--json").stdout)["id"]
     command = [sys.executable, "-c", "from openorigin.cli import app; app()"]
     process = subprocess.Popen(
         [*command, "--db", str(database), "inspect", artifact],
@@ -169,15 +170,11 @@ def test_closed_pipe_is_not_reported_as_an_error(tmp_path):
 
 
 def test_mermaid_graph_export(tmp_path):
-    base_id = json.loads(
-        run("register", "base-model", "--type", "model", "--json").stdout
-    )["id"]
-    data_id = json.loads(
-        run("register", "training-data", "--type", "dataset", "--json").stdout
-    )["id"]
-    output_id = json.loads(
-        run("register", "tuned-model", "--type", "model", "--json").stdout
-    )["id"]
+    base_id = json.loads(run("register", "base-model", "--type", "model", "--json").stdout)["id"]
+    data_id = json.loads(run("register", "training-data", "--type", "dataset", "--json").stdout)[
+        "id"
+    ]
+    output_id = json.loads(run("register", "tuned-model", "--type", "model", "--json").stdout)["id"]
     run("record", "fine_tuning", "-i", base_id, "-i", data_id, "-o", output_id)
     benchmark_id = json.loads(
         run("register", "benchmark-data", "--type", "dataset", "--json").stdout
@@ -200,9 +197,7 @@ def test_mermaid_graph_export(tmp_path):
 
 
 def test_verify_evidence_detects_modified_export(tmp_path):
-    artifact_id = json.loads(
-        run("register", "sample", "--type", "model", "--json").stdout
-    )["id"]
+    artifact_id = json.loads(run("register", "sample", "--type", "model", "--json").stdout)["id"]
     output = tmp_path / "evidence.json"
     run("export", artifact_id, "--output", output)
     assert "VERIFIED" in run("verify-evidence", output).output
